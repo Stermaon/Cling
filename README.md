@@ -214,10 +214,10 @@ Aperçu du code (dans la balise `<script>` de `index.html`) :
 
 ```jsonc
 {
-  "settings": { "income": 3541.01, "savings": 500, "warn": 75, "danger": 100, "reminderHour": 20, "u": 0 },
+  "settings": { "income": 1501.94, "savings": 500, "warn": 75, "danger": 100, "reminderHour": 20, "u": 0 },
   "cats":  [{ "id": "c13", "name": "Courses alimentaires", "type": "variable", "budget": 300, "icon": "🛒", "u": 0 }],
   "tx":    [{ "id": "k3f9a2", "date": "2026-12-02", "cat": "c13", "amount": 12.5, "note": "Marché", "u": 1764690000000 }],
-  "rec":   [{ "id": "rc1", "cat": "c1", "name": "Loyer", "amount": 1260, "day": 1, "freq": "monthly",
+  "rec":   [{ "id": "rc1", "cat": "c1", "name": "Loyer", "amount": 600, "day": 1, "freq": "monthly",
               "start": "2026-12", "end": null, "estimated": false, "paused": false,
               "refund": { "amount": 420, "day": 4 }, "changes": [] }],
   "conf":  { "rc1|2026-12": { "tx": ["k3f9a2"], "net": 840 } },
