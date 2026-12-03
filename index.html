@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#F5F5F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Cling — Budget en temps réel</title>
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#F5F5F7;--card:#fff;--tx:#1D1D1F;--tx2:#6E6E73;--tx3:#AEAEB2;--line:rgba(0,0,0,.08);--acc:#FF8000;--acc2:#FFF1E0;--acc-d:#E06A00;--ok:#30B454;--warn:#E5A100;--bad:#FF3B30;--glass:rgba(255,255,255,.72);--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);--r:22px;--track:#EDEDF0}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1C1C1E;--tx:#F5F5F7;--tx2:#98989F;--tx3:#5E5E63;--line:rgba(255,255,255,.1);--acc2:#3A2608;--glass:rgba(28,28,30,.72);--shadow:0 1px 2px rgba(0,0,0,.4);--track:#2C2C2E;--ok:#32D74B;--warn:#FFD60A;--bad:#FF453A}}
@@ -16,7 +18,7 @@ input,select{font:inherit;color:var(--tx)}
 #app{max-width:1000px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px 150px}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:10px}
 .brand{font-weight:700;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#FFA040,var(--acc));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.logo{width:28px;height:28px;flex:none;display:block}
 .pill-btn{background:var(--card);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;box-shadow:var(--shadow);color:var(--tx)}
 .pill-btn.acc{background:var(--acc2);color:var(--acc-d)}
 h1{font-size:34px;letter-spacing:-.03em;margin:8px 0 2px;font-weight:700}
@@ -290,8 +292,9 @@ function ring(pct,lvl){
   return'<svg viewBox="0 0 180 180"><g transform="rotate(-90 90 90)"><circle cx="90" cy="90" r="'+R+'" fill="none" stroke="var(--track)" stroke-width="14"/><circle cx="90" cy="90" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+Math.min(pct,1)*C+' '+C+'" style="transition:stroke-dasharray .6s"/></g></svg>';
 }
 
+const LOGO='<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB040"/><stop offset=".5" stop-color="#FF8000"/><stop offset="1" stop-color="#D65C00"/></linearGradient><clipPath id="cl-clip"><rect width="100" height="100" rx="23"/></clipPath><filter id="cl-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><g clip-path="url(#cl-clip)"><rect width="100" height="100" fill="url(#cl-bg)"/><ellipse cx="50" cy="-16.5" rx="75" ry="58.5" fill="#fff" opacity=".24"/></g><path d="M70.44 70.9A27.5 27.5 0 1 1 70.44 34.1" fill="none" stroke="#783000" stroke-opacity=".45" stroke-width="17" stroke-linecap="round" filter="url(#cl-blur)"/><path d="M70.44 68.4A27.5 27.5 0 1 1 70.44 31.6" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/><circle cx="50" cy="50" r="7.5" fill="#fff" opacity=".92"/></svg>';
 function header(){
-  return'<div class="top"><div class="brand"><div class="logo">C</div>Cling'+(S.settings.demoDate?' <span class="chip acc">Démo · '+pd(S.settings.demoDate).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</span>':'')+syncChip()+'</div><div class="mnav"><button data-act="prev" aria-label="Mois précédent">‹</button><span>'+mlabel(U.ym)+'</span><button data-act="next" aria-label="Mois suivant">›</button></div></div>';
+  return'<div class="top"><div class="brand">'+LOGO+'Cling'+(S.settings.demoDate?' <span class="chip acc">Démo · '+pd(S.settings.demoDate).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</span>':'')+syncChip()+'</div><div class="mnav"><button data-act="prev" aria-label="Mois précédent">‹</button><span>'+mlabel(U.ym)+'</span><button data-act="next" aria-label="Mois suivant">›</button></div></div>';
 }
 function remBanner(){
   const s=S.settings;if(!s.reminderOn)return'';
